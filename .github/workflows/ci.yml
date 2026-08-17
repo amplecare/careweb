@@ -1,0 +1,110 @@
+name: CI
+
+# Runs on every PR opened against main or develop. Blocks merge until each
+# job is green so we never ship a TypeScript error, a lint regression, a
+# failing test, or a broken production build.
+
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+# Cancel any older run for the same PR — saves CI minutes when force-pushing
+# fixups in quick succession.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write   # so we can post the status comment
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript — type check
+        run: npm run type-check
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier — format check
+        run: npm run format:check
+
+      - name: Jest — unit & component tests
+        run: npm run test:ci -- --no-coverage
+
+      - name: Next.js — production build
+        env:
+          # Placeholder values just for the build pass. CI doesn't talk to
+          # Supabase / Stripe / etc.; real keys live in the deploy workflows.
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+          NEXT_PUBLIC_APP_ENV: development
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-key-placeholder
+          SUPABASE_SERVICE_ROLE_KEY: ci-service-role-key-placeholder
+        run: npm run build
+
+      - name: Post build status as PR comment
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const status = '${{ job.status }}';
+            const icon = status === 'success' ? '✅' : status === 'cancelled' ? '⚠️' : '❌';
+            const body = [
+              `## ${icon} CI — \`${status}\``,
+              ``,
+              `**Workflow:** [${context.workflow}](${process.env.GITHUB_SERVER_URL}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+              `**Commit:** \`${context.sha.slice(0, 7)}\``,
+              ``,
+              `| Step | Outcome |`,
+              `| --- | --- |`,
+              `| Type check | ${status === 'success' ? '✅' : '—'} |`,
+              `| ESLint | ${status === 'success' ? '✅' : '—'} |`,
+              `| Prettier | ${status === 'success' ? '✅' : '—'} |`,
+              `| Unit tests | ${status === 'success' ? '✅' : '—'} |`,
+              `| Next build | ${status === 'success' ? '✅' : '—'} |`,
+            ].join('\n');
+
+            // Update an existing comment if we've posted one before; otherwise create one.
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo:  context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(
+              (c) => c.user?.type === 'Bot' && c.body?.startsWith('## ') && c.body.includes('CI — '),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo:  context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo:  context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }

@@ -1,0 +1,228 @@
+'use client';
+
+import Link from 'next/link';
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-bg pt-32 sm:pt-40 pb-12 sm:pb-20">
+      {/* Background layers */}
+      <div className="pointer-events-none absolute inset-0 hero-glow" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 grid-pattern opacity-50 gradient-fade-bottom" aria-hidden />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+
+        {/* Badge */}
+        <div className="flex justify-center animate-rise" style={{ animationDelay: '0ms' }}>
+          <Link
+            href="#ai"
+            className="group inline-flex items-center gap-2 rounded-full bg-bg-elev border border-line px-3 py-1 text-xs font-medium text-fg-muted hover:border-line-strong transition-colors"
+          >
+            <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
+            <span className="text-fg">New</span>
+            <span className="h-3 w-px bg-line" />
+            <span>12 AI features now live</span>
+            <span className="text-fg-dim group-hover:translate-x-0.5 transition-transform">→</span>
+          </Link>
+        </div>
+
+        {/* Massive headline */}
+        <h1
+          className="mt-8 text-center animate-rise font-semibold tracking-[-0.04em] leading-[0.98]"
+          style={{ fontSize: 'clamp(2.75rem, 7.5vw, 6.5rem)', animationDelay: '100ms' }}
+        >
+          <span className="text-fg">The care platform</span>
+          <br />
+          <span className="text-gradient">built for the future.</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p
+          className="mt-7 text-center animate-rise text-base sm:text-lg lg:text-xl text-fg-muted max-w-2xl mx-auto leading-relaxed"
+          style={{ animationDelay: '200ms' }}
+        >
+          The all-in-one platform for UK domiciliary &amp; supported living agencies.
+          Scheduling, care plans, eMAR, HR, CQC — replaced by one tool, powered by AI.
+        </p>
+
+        {/* CTAs */}
+        <div
+          className="mt-9 flex flex-col sm:flex-row gap-3 justify-center items-center animate-rise"
+          style={{ animationDelay: '300ms' }}
+        >
+          <Link
+            href="/signup"
+            className="group inline-flex items-center gap-2 rounded-full bg-fg text-bg px-5 py-3 text-sm font-semibold hover:bg-emerald-200 transition-colors shadow-[0_0_40px_-12px_rgba(255,255,255,0.4)]"
+          >
+            Start free trial
+            <span className="text-bg/70 group-hover:translate-x-0.5 transition-transform">→</span>
+          </Link>
+          <Link
+            href="#features"
+            className="inline-flex items-center gap-2 rounded-full bg-bg-elev border border-line text-fg px-5 py-3 text-sm font-medium hover:border-line-bright hover:bg-bg-hover transition-all"
+          >
+            Watch the demo
+          </Link>
+        </div>
+
+        {/* Trust line */}
+        <p
+          className="mt-6 text-center animate-rise text-xs text-fg-dim font-mono"
+          style={{ animationDelay: '400ms' }}
+        >
+          14-day free trial · No credit card · Cancel anytime
+        </p>
+
+        {/* Product mockup */}
+        <div
+          className="mt-16 sm:mt-20 animate-rise"
+          style={{ animationDelay: '500ms' }}
+        >
+          <ProductMockup />
+        </div>
+      </div>
+
+      {/* Bottom fade */}
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-bg to-transparent" />
+    </section>
+  );
+}
+
+function ProductMockup() {
+  return (
+    <div className="relative max-w-5xl mx-auto">
+      {/* Outer glow */}
+      <div className="absolute -inset-x-12 -inset-y-8 bg-gradient-to-b from-emerald-500/20 via-violet-500/10 to-transparent blur-3xl" />
+
+      {/* Browser frame */}
+      <div className="relative rounded-xl border border-line bg-bg-card overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.04)]">
+
+        {/* Title bar */}
+        <div className="flex items-center gap-2 border-b border-line bg-bg-elev px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+          </div>
+          <div className="ml-3 flex-1 max-w-sm mx-auto rounded-md bg-bg border border-line px-3 py-1 text-[11px] text-fg-dim font-mono text-center">
+            app.amplecare.ai/dashboard
+          </div>
+        </div>
+
+        {/* App body */}
+        <div className="flex h-[420px] sm:h-[480px]">
+
+          {/* Sidebar */}
+          <aside className="hidden sm:flex w-48 border-r border-line bg-bg p-4 flex-col">
+            <div className="flex items-center gap-2 mb-6">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-xs">A</span>
+              <span className="text-sm font-semibold text-fg">AmpleCare</span>
+            </div>
+            <nav className="space-y-1">
+              {[
+                { label: 'Dashboard', active: true },
+                { label: 'Schedule', active: false },
+                { label: 'Service Users', active: false },
+                { label: 'Care Plans', active: false },
+                { label: 'eMAR', active: false },
+                { label: 'Staff', active: false },
+                { label: 'Compliance', active: false },
+                { label: 'Reports', active: false },
+              ].map(({ label, active }) => (
+                <div
+                  key={label}
+                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                    active
+                      ? 'bg-bg-card text-fg border border-line'
+                      : 'text-fg-muted hover:text-fg'
+                  }`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-line-bright'}`} />
+                  {label}
+                </div>
+              ))}
+            </nav>
+            <div className="mt-auto pt-4 border-t border-line">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-500/20 text-violet-400 text-[10px] font-bold">SM</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-fg font-medium truncate">Sarah M.</p>
+                  <p className="text-fg-dim text-[10px] truncate">Manager</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main */}
+          <main className="flex-1 p-5 sm:p-6 overflow-hidden">
+            {/* Header */}
+            <div className="flex items-start justify-between mb-5">
+              <div>
+                <p className="text-[11px] font-mono text-fg-dim uppercase tracking-wider">Tuesday, 12 May 2026</p>
+                <h2 className="mt-0.5 text-lg sm:text-xl font-semibold text-fg tracking-tight">Today&apos;s Overview</h2>
+              </div>
+              <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 text-[10px] font-medium text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
+                Live
+              </div>
+            </div>
+
+            {/* Stat cards */}
+            <div className="grid grid-cols-3 gap-3 mb-5">
+              {[
+                { label: 'Visits today', val: '24', sub: '+12% vs yesterday', tone: 'emerald' },
+                { label: 'Staff on duty', val: '12', sub: '2 on break', tone: 'fg' },
+                { label: 'Alerts', val: '03', sub: 'Needs attention', tone: 'violet' },
+              ].map(({ label, val, sub, tone }) => (
+                <div key={label} className="rounded-lg border border-line bg-bg p-3">
+                  <p className="text-[10px] text-fg-muted font-medium uppercase tracking-wider">{label}</p>
+                  <p className={`numeral text-2xl sm:text-3xl font-semibold mt-1 ${
+                    tone === 'emerald' ? 'text-emerald-400' :
+                    tone === 'violet' ? 'text-violet-400' : 'text-fg'
+                  }`}>{val}</p>
+                  <p className="text-[10px] text-fg-dim mt-0.5">{sub}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Schedule */}
+            <div className="rounded-lg border border-line bg-bg p-4">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-xs font-semibold text-fg">Upcoming visits</p>
+                <p className="text-[10px] font-mono text-fg-dim">View all →</p>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { time: '08:00', name: 'Margaret Thompson', type: 'Personal care', carer: 'Emma B.', status: 'confirmed' },
+                  { time: '09:30', name: 'Robert Khan', type: 'Medication', carer: 'James L.', status: 'in-progress' },
+                  { time: '11:00', name: 'Susan Hughes', type: 'Companionship', carer: 'Maria P.', status: 'scheduled' },
+                ].map(({ time, name, type, carer, status }) => (
+                  <div key={name} className="flex items-center gap-3 text-xs">
+                    <span className="font-mono text-fg-muted w-10">{time}</span>
+                    <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${
+                      status === 'in-progress' ? 'bg-emerald-400 animate-pulse-dot' :
+                      status === 'confirmed' ? 'bg-fg-muted' : 'bg-line-bright'
+                    }`} />
+                    <span className="font-medium text-fg flex-1 truncate">{name}</span>
+                    <span className="text-fg-dim hidden sm:inline">{type}</span>
+                    <span className="text-fg-muted hidden md:inline">{carer}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* AI banner */}
+            <div className="mt-4 rounded-lg border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-transparent p-3 flex items-start gap-3">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg text-[10px] font-bold flex-shrink-0">AI</span>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs text-fg">
+                  <span className="font-medium">3 new insights generated.</span>
+                  <span className="text-fg-muted"> Margaret&apos;s medication adherence dropped 18% this week — review suggested.</span>
+                </p>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

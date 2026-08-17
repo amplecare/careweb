@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+
+/*
+ * `color-scheme` drives the browser's OWN rendering — autofilled input
+ * backgrounds, date pickers, native selects, scrollbars. It used to be `dark`
+ * globally, which meant the light surfaces (auth form panel, onboarding, the
+ * whole Agency Hub) got near-black autofill on their inputs. Most of the
+ * signed-in product is light, so light is the right default; the genuinely
+ * dark surfaces opt back in with `.scheme-dark`.
+ */
+html { scroll-behavior: smooth; color-scheme: light; }
+
+.scheme-dark { color-scheme: dark; }
+
+body {
+  font-feature-settings: 'kern', 'liga', 'cv11', 'ss01';
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Selection ─────────────────────────────────────── */
+::selection {
+  background: #10B981;
+  color: #08090A;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────
+   Light by default to match the signed-in product; the dark marketing and
+   auth-branding surfaces get the dark treatment via `.scheme-dark`. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #F1F1EE; }
+::-webkit-scrollbar-thumb { background: #D2D0CA; border-radius: 6px; border: 3px solid #F1F1EE; }
+::-webkit-scrollbar-thumb:hover { background: #B7B5AE; }
+
+.scheme-dark ::-webkit-scrollbar-track { background: #08090A; }
+.scheme-dark ::-webkit-scrollbar-thumb { background: #1E1F23; border: 3px solid #08090A; }
+.scheme-dark ::-webkit-scrollbar-thumb:hover { background: #2A2B30; }
+
+/* ── Background patterns ───────────────────────────── */
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.gradient-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+.gradient-fade-top {
+  mask-image: linear-gradient(to top, black 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);
+}
+
+/* Hero radial spotlight */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 70%),
+    radial-gradient(80% 60% at 50% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+}
+
+/* ── Text gradient (the showpiece) ─────────────────── */
+
+.text-gradient {
+  background: linear-gradient(135deg, #FAFAFA 0%, #A7F3D0 40%, #34D399 65%, #10B981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-subtle {
+  background: linear-gradient(180deg, #FAFAFA 0%, #A1A1A8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Borders with gradient (Linear-style) ──────────── */
+
+.border-gradient {
+  position: relative;
+  background-clip: padding-box;
+}
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Card with subtle glow on hover ────────────────── */
+
+.card-glow {
+  position: relative;
+  transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+}
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(16, 185, 129, 0.12), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.card-glow:hover::before { opacity: 1; }
+.card-glow:hover { border-color: #2A2B30; }
+
+/* ── Numerals: tabular ─────────────────────────────── */
+.numeral {
+  font-feature-settings: 'tnum', 'lnum', 'ss03';
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+/* ── Animations ────────────────────────────────────── */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-rise  { animation: rise 0.8s cubic-bezier(.16,.84,.44,1) forwards; opacity: 0; }
+.animate-fade  { animation: fade 1s ease forwards; opacity: 0; }
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(.16,.84,.44,1), transform 0.8s cubic-bezier(.16,.84,.44,1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shimmer button effect */
+.shimmer {
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.12) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Border-bottom subtle gradient (divider) */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
