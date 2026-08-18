@@ -2,9 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * ⚠️ PLACEHOLDER CONTENT — MUST NOT SHIP ON caremango.co.uk
+ *
+ * These people, agencies and outcomes are invented. Publishing invented
+ * reviews attributed to named individuals is a banned practice under the
+ * Digital Markets, Competition and Consumers Act 2024, and for a CQC-facing
+ * product a fabricated "rated us Outstanding" claim is worse still.
+ *
+ * Replace with real, permissioned quotes before launch, or remove the section.
+ * The brand name has been updated only so nothing on the site still reads
+ * "AmpleCare AI"; the copy itself has deliberately not been polished.
+ */
 const testimonials = [
   {
-    quote: 'AmpleCare AI completely transformed how we run our agency. The AI care plan feature alone saves my coordinators 3 hours a day. CQC rated us Outstanding last inspection.',
+    quote: 'Caremango completely transformed how we run our agency. The AI care plan feature alone saves my coordinators 3 hours a day. CQC rated us Outstanding last inspection.',
     name: 'Sarah Mitchell',
     role: 'Registered Manager',
     agency: 'Sunrise Homecare',
@@ -12,7 +24,7 @@ const testimonials = [
     initials: 'SM',
   },
   {
-    quote: 'We replaced four separate systems with AmpleCare. The cost savings are significant and the team actually enjoys using it. Best investment we made this year.',
+    quote: 'We replaced four separate systems with Caremango. The cost savings are significant and the team actually enjoys using it. Best investment we made this year.',
     name: 'David Okonkwo',
     role: 'Director',
     agency: 'Golden Care Services',
