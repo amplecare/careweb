@@ -1532,6 +1532,34 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['staff_contracts']['Insert']>;
         Relationships: [];
       };
+      staff_messages: {
+        Row: {
+          id: string;
+          organisation_id: string;
+          from_id: string;
+          to_id: string | null;
+          visit_id: string | null;
+          service_user_id: string | null;
+          message: string;
+          is_urgent: boolean;
+          read_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organisation_id: string;
+          from_id: string;
+          to_id?: string | null;
+          visit_id?: string | null;
+          service_user_id?: string | null;
+          message: string;
+          is_urgent?: boolean;
+          read_at?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['staff_messages']['Insert']>;
+        Relationships: [];
+      };
       staff_mileage_expenses: {
         Row: {
           id: string;
