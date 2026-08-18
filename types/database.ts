@@ -375,6 +375,11 @@ export interface Database {
           own_vehicle: boolean;
           own_car: boolean;
           created_at: string;
+          employment_start_date: string | null;
+          national_insurance_no: string | null;
+          emergency_contact_name: string | null;
+          emergency_contact_phone: string | null;
+          notes: string | null;
         };
         Insert: {
           id?: string;
@@ -388,6 +393,11 @@ export interface Database {
           own_vehicle?: boolean;
           own_car?: boolean;
           created_at?: string;
+          employment_start_date?: string | null;
+          national_insurance_no?: string | null;
+          emergency_contact_name?: string | null;
+          emergency_contact_phone?: string | null;
+          notes?: string | null;
         };
         Update: Partial<Database['public']['Tables']['carers']['Insert']>;
         Relationships: [];
@@ -1711,18 +1721,6 @@ export interface Database {
           is_active: boolean;
           is_archive: boolean;
           created_at: string;
-          dob: string | null;
-          address: string | null;
-          employment_type: 'full_time' | 'part_time' | 'bank' | 'self_employed' | null;
-          hourly_rate: number | null;
-          employment_start_date: string | null;
-          national_insurance_no: string | null;
-          emergency_contact_name: string | null;
-          emergency_contact_phone: string | null;
-          own_car: boolean;
-          own_vehicle: boolean;
-          notes: string | null;
-          employee_number: string | null;
         };
         Insert: {
           id: string;
@@ -1736,18 +1734,6 @@ export interface Database {
           is_active?: boolean;
           is_archive?: boolean;
           created_at?: string;
-          dob?: string | null;
-          address?: string | null;
-          employment_type?: 'full_time' | 'part_time' | 'bank' | 'self_employed' | null;
-          hourly_rate?: number | null;
-          employment_start_date?: string | null;
-          national_insurance_no?: string | null;
-          emergency_contact_name?: string | null;
-          emergency_contact_phone?: string | null;
-          own_car?: boolean;
-          own_vehicle?: boolean;
-          notes?: string | null;
-          employee_number?: string | null;
         };
         Update: Partial<Database['public']['Tables']['users']['Insert']>;
         Relationships: [];

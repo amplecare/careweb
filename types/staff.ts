@@ -15,7 +15,9 @@
 import type { Database } from '@/types/database';
 
 export type StaffRow = Database['public']['Tables']['users']['Row'];
-export type EmploymentType = NonNullable<StaffRow['employment_type']>;
+/** The employment record. Every carer_id in the schema references carers(id). */
+export type CarerRow = Database['public']['Tables']['carers']['Row'];
+export type EmploymentType = NonNullable<CarerRow['employment_type']>;
 export type StaffRole = StaffRow['role'];
 
 /** Raw child rows, exposed as-is where the UI reads snake_case columns. */

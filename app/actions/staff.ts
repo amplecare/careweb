@@ -137,7 +137,7 @@ export async function getStaffMembers(
   let query = supabase
     .from('users')
     .select(
-      'id, first_name, last_name, email, phone, role, employment_type, employee_number, branch_id, is_active, is_archive, created_at',
+      'id, first_name, last_name, email, phone, role, branch_id, is_active, is_archive, created_at',
       { count: 'exact' },
     )
     .eq('organisation_id', ctx.organisationId)
@@ -150,7 +150,6 @@ export async function getStaffMembers(
     else query = query.eq('is_archive', false).eq('is_active', false);
   }
   if (filters.roles?.length) query = query.in('role', filters.roles);
-  if (filters.employmentTypes?.length) query = query.in('employment_type', filters.employmentTypes);
   if (filters.branchIds?.length) query = query.in('branch_id', filters.branchIds);
   if (filters.search?.trim()) {
     const term = filters.search.trim().replace(/[%_]/g, (m) => `\\${m}`);
@@ -175,21 +174,39 @@ export async function getStaffMembers(
 
   // Branch names + compliance summaries in three bounded companion queries,
   // rather than embedded selects the generated types can't describe.
-  const [branchesResp, dbsResp, trainingResp] = await Promise.all([
+  // Employment data lives on `carers`, keyed by user_id. One companion query
+  // rather than an embedded select the generated types cannot describe.
+  const [branchesResp, carersResp, dbsResp, trainingResp] = await Promise.all([
     supabase.from('branches').select('id, name').eq('organisation_id', ctx.organisationId),
+    ids.length
+      ? supabase
+          .from('carers')
+          .select('id, user_id, employment_type, employee_number')
+          .in('user_id', ids)
+      : Promise.resolve({ data: [] as never[] }),
     ids.length
       ? supabase
           .from('dbs_checks')
           .select('carer_id, status, expiry_date, created_at')
-          .in('carer_id', ids)
+          .eq('organisation_id', ctx.organisationId)
           .order('created_at', { ascending: false })
       : Promise.resolve({ data: [] as never[] }),
     ids.length
-      ? supabase.from('training_records').select('carer_id').in('carer_id', ids)
+      ? supabase
+          .from('training_records')
+          .select('carer_id')
+          .eq('organisation_id', ctx.organisationId)
       : Promise.resolve({ data: [] as never[] }),
   ]);
 
   const branchNames = new Map((branchesResp.data ?? []).map((b) => [b.id, b.name]));
+
+  // user_id -> carer record. A user with no carers row is office-only staff.
+  const carerByUser = new Map(
+    ((carersResp.data ?? []) as Array<{
+      id: string; user_id: string; employment_type: string | null; employee_number: string | null;
+    }>).map((c) => [c.user_id, c]),
+  );
 
   // Rows arrive newest-first, so the first hit per carer is the latest check.
   const latestDbs = new Map<string, { status: string; expiry_date: string | null }>();
@@ -209,7 +226,9 @@ export async function getStaffMembers(
   }
 
   const rows: StaffListRow[] = staff.map((s) => {
-    const dbs = latestDbs.get(s.id);
+    const carer = carerByUser.get(s.id);
+    // Compliance records hang off carers.id, so look them up by that.
+    const dbs = carer ? latestDbs.get(carer.id) : undefined;
     return {
       id: s.id,
       fullName: fullNameOf(s.first_name, s.last_name, s.email),
@@ -217,12 +236,12 @@ export async function getStaffMembers(
       phone: s.phone,
       role: s.role,
       status: staffStatusOf(s),
-      employmentType: s.employment_type ?? 'part_time',
+      employmentType: (carer?.employment_type as StaffListRow['employmentType']) ?? 'part_time',
       branchName: s.branch_id ? (branchNames.get(s.branch_id) ?? null) : null,
-      employeeNumber: s.employee_number,
+      employeeNumber: carer?.employee_number ?? null,
       latestDbsStatus: (dbs?.status as StaffListRow['latestDbsStatus']) ?? null,
       latestDbsExpiryDate: dbs?.expiry_date ?? null,
-      trainingCount: trainingCounts.get(s.id) ?? 0,
+      trainingCount: carer ? (trainingCounts.get(carer.id) ?? 0) : 0,
       createdAt: s.created_at,
     };
   });
@@ -242,20 +261,29 @@ export async function getStaffMember(id: string): Promise<StaffProfile | null> {
     .maybeSingle();
   if (error || !row) return null;
 
+  // Employment record. Everything carer-scoped hangs off carers.id, so this
+  // has to resolve before the child queries mean anything.
+  const { data: carer } = await supabase
+    .from('carers')
+    .select('*')
+    .eq('user_id', id)
+    .maybeSingle();
+  const carerId = carer?.id ?? '00000000-0000-0000-0000-000000000000';
+
   const [
     skills, dbs, rtw, contracts, training,
     availability, unavailability, mileage, supervisions, onboarding, branch,
   ] = await Promise.all([
-    supabase.from('carer_skills').select('*').eq('carer_id', id).order('skill_name'),
-    supabase.from('dbs_checks').select('*').eq('carer_id', id).order('created_at', { ascending: false }),
-    supabase.from('right_to_work').select('*').eq('carer_id', id).order('created_at', { ascending: false }),
-    supabase.from('staff_contracts').select('*').eq('carer_id', id).order('start_date', { ascending: false }),
-    supabase.from('training_records').select('*').eq('carer_id', id).order('expiry_date', { ascending: true }),
-    supabase.from('carer_availability').select('*').eq('carer_id', id).order('day_of_week'),
-    supabase.from('carer_unavailability').select('*').eq('carer_id', id).order('start_datetime', { ascending: false }),
-    supabase.from('staff_mileage_expenses').select('*').eq('carer_id', id).order('created_at', { ascending: false }),
-    supabase.from('supervisions').select('*').eq('carer_id', id).order('conducted_at', { ascending: false }),
-    supabase.from('staff_onboarding_checklists').select('*').eq('carer_id', id).order('created_at'),
+    supabase.from('carer_skills').select('*').eq('carer_id', carerId).order('skill_name'),
+    supabase.from('dbs_checks').select('*').eq('carer_id', carerId).order('created_at', { ascending: false }),
+    supabase.from('right_to_work').select('*').eq('carer_id', carerId).order('created_at', { ascending: false }),
+    supabase.from('staff_contracts').select('*').eq('carer_id', carerId).order('start_date', { ascending: false }),
+    supabase.from('training_records').select('*').eq('carer_id', carerId).order('expiry_date', { ascending: true }),
+    supabase.from('carer_availability').select('*').eq('carer_id', carerId).order('day_of_week'),
+    supabase.from('carer_unavailability').select('*').eq('carer_id', carerId).order('start_datetime', { ascending: false }),
+    supabase.from('staff_mileage_expenses').select('*').eq('carer_id', carerId).order('created_at', { ascending: false }),
+    supabase.from('supervisions').select('*').eq('carer_id', carerId).order('conducted_at', { ascending: false }),
+    supabase.from('staff_onboarding_checklists').select('*').eq('carer_id', carerId).order('created_at'),
     row.branch_id
       ? supabase.from('branches').select('name').eq('id', row.branch_id).maybeSingle()
       : Promise.resolve({ data: null }),
@@ -282,7 +310,7 @@ export async function getStaffMember(id: string): Promise<StaffProfile | null> {
     const { data } = await supabase
       .from('disciplinary_records')
       .select('*')
-      .eq('carer_id', id)
+      .eq('carer_id', carerId)
       .order('date', { ascending: false });
     disciplinary = data ?? [];
   }
@@ -298,18 +326,18 @@ export async function getStaffMember(id: string): Promise<StaffProfile | null> {
     status: staffStatusOf(row),
     isActive: row.is_active,
     isArchive: row.is_archive,
-    employmentType: row.employment_type ?? 'part_time',
-    employeeNumber: row.employee_number,
-    hourlyRate: row.hourly_rate,
-    address: row.address,
-    dob: row.dob,
-    employmentStartDate: row.employment_start_date,
-    nationalInsuranceNo: row.national_insurance_no,
-    emergencyContactName: row.emergency_contact_name,
-    emergencyContactPhone: row.emergency_contact_phone,
-    ownVehicle: row.own_vehicle,
-    ownCar: row.own_car,
-    notes: row.notes,
+    employmentType: (carer?.employment_type as StaffProfile['employmentType']) ?? 'part_time',
+    employeeNumber: carer?.employee_number ?? null,
+    hourlyRate: (carer?.hourly_rate as number | null) ?? null,
+    address: carer?.address ?? null,
+    dob: carer?.dob ?? null,
+    employmentStartDate: carer?.employment_start_date ?? null,
+    nationalInsuranceNo: carer?.national_insurance_no ?? null,
+    emergencyContactName: carer?.emergency_contact_name ?? null,
+    emergencyContactPhone: carer?.emergency_contact_phone ?? null,
+    ownVehicle: carer?.own_vehicle ?? false,
+    ownCar: carer?.own_car ?? false,
+    notes: carer?.notes ?? null,
     branchId: row.branch_id,
     branchName: (branch.data as { name: string } | null)?.name ?? null,
 
@@ -374,6 +402,8 @@ export async function createCarerFromForm(
     return { ok: false, error: authError?.message ?? 'Could not create the login. Please try again.' };
   }
 
+  // Identity goes on `users`; employment goes on `carers`. Two rows, because
+  // every carer_id in the schema references carers(id), not users(id).
   const { error: rowError } = await admin.from('users').insert({
     id: created.user.id,
     organisation_id: ctx.organisationId,
@@ -383,6 +413,19 @@ export async function createCarerFromForm(
     last_name: v.lastName,
     role: 'carer',
     phone: v.phone ?? null,
+    is_active: v.isActive,
+    is_archive: v.isArchive,
+  });
+
+  if (rowError) {
+    console.error('[staff.createCarerFromForm] user row', rowError);
+    await admin.auth.admin.deleteUser(created.user.id);
+    return { ok: false, error: 'Could not save the staff record. Please try again.' };
+  }
+
+  const { error: carerError } = await admin.from('carers').insert({
+    user_id: created.user.id,
+    organisation_id: ctx.organisationId,
     employee_number: v.employeeNumber,
     employment_type: v.employmentType,
     hourly_rate: v.hourlyRate,
@@ -390,14 +433,15 @@ export async function createCarerFromForm(
     dob: v.dob,
     own_vehicle: v.ownVehicle,
     own_car: v.ownCar,
-    is_active: v.isActive,
-    is_archive: v.isArchive,
   });
 
-  if (rowError) {
-    console.error('[staff.createCarerFromForm] row', rowError);
+  if (carerError) {
+    // Roll the whole thing back. A user with no carers row cannot be assigned
+    // a visit, so a half-created staff member is worse than none.
+    console.error('[staff.createCarerFromForm] carer row', carerError);
+    await admin.from('users').delete().eq('id', created.user.id);
     await admin.auth.admin.deleteUser(created.user.id);
-    return { ok: false, error: 'Could not save the staff record. Please try again.' };
+    return { ok: false, error: 'Could not save the employment record. Please try again.' };
   }
 
   await logStaffAudit({
@@ -424,33 +468,55 @@ export async function updateCarerFromForm(
     return { ok: false, error: 'You cannot archive your own account.' };
   }
 
+  // Split: identity fields to `users`, employment fields to `carers`.
   const update: Database['public']['Tables']['users']['Update'] = {};
+  const carerUpdate: Database['public']['Tables']['carers']['Update'] = {};
   if (v.firstName !== undefined) update.first_name = v.firstName;
   if (v.lastName !== undefined) update.last_name = v.lastName;
   if (v.email !== undefined) update.email = v.email;
   if (v.phone !== undefined) update.phone = v.phone;
   if (v.branchId !== undefined) update.branch_id = v.branchId ?? null;
-  if (v.employeeNumber !== undefined) update.employee_number = v.employeeNumber;
-  if (v.employmentType !== undefined) update.employment_type = v.employmentType;
-  if (v.hourlyRate !== undefined) update.hourly_rate = v.hourlyRate;
-  if (v.address !== undefined) update.address = v.address;
-  if (v.dob !== undefined) update.dob = v.dob;
-  if (v.ownVehicle !== undefined) update.own_vehicle = v.ownVehicle;
-  if (v.ownCar !== undefined) update.own_car = v.ownCar;
+  if (v.employeeNumber !== undefined) carerUpdate.employee_number = v.employeeNumber;
+  if (v.employmentType !== undefined) carerUpdate.employment_type = v.employmentType;
+  if (v.hourlyRate !== undefined) carerUpdate.hourly_rate = v.hourlyRate;
+  if (v.address !== undefined) carerUpdate.address = v.address;
+  if (v.dob !== undefined) carerUpdate.dob = v.dob;
+  if (v.ownVehicle !== undefined) carerUpdate.own_vehicle = v.ownVehicle;
+  if (v.ownCar !== undefined) carerUpdate.own_car = v.ownCar;
   if (v.isActive !== undefined) update.is_active = v.isActive;
   if (v.isArchive !== undefined) update.is_archive = v.isArchive;
 
-  if (Object.keys(update).length === 0) return { ok: true, data: { id } };
+  if (Object.keys(update).length === 0 && Object.keys(carerUpdate).length === 0) {
+    return { ok: true, data: { id } };
+  }
 
-  const { error } = await createClient()
-    .from('users')
-    .update(update)
-    .eq('id', id)
-    .eq('organisation_id', ctx.organisationId);
+  const supabase = createClient();
 
-  if (error) {
-    console.error('[staff.updateCarerFromForm]', error);
-    return { ok: false, error: 'Could not save changes. Please try again.' };
+  if (Object.keys(update).length > 0) {
+    const { error } = await supabase
+      .from('users')
+      .update(update)
+      .eq('id', id)
+      .eq('organisation_id', ctx.organisationId);
+    if (error) {
+      console.error('[staff.updateCarerFromForm] user', error);
+      return { ok: false, error: 'Could not save changes. Please try again.' };
+    }
+  }
+
+  if (Object.keys(carerUpdate).length > 0) {
+    // Upsert on user_id: staff created before the carers split, or invited
+    // rather than added, may not have an employment record yet.
+    const { error } = await supabase
+      .from('carers')
+      .upsert(
+        { user_id: id, organisation_id: ctx.organisationId, ...carerUpdate },
+        { onConflict: 'user_id' },
+      );
+    if (error) {
+      console.error('[staff.updateCarerFromForm] carer', error);
+      return { ok: false, error: 'Could not save the employment details. Please try again.' };
+    }
   }
 
   await logStaffAudit({
