@@ -35,7 +35,7 @@ export function Navbar() {
             A
           </span>
           <span className="text-[15px] font-semibold text-fg tracking-tight">
-            AmpleCare
+            Caremango
           </span>
         </Link>
 

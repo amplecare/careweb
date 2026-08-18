@@ -95,13 +95,14 @@ export function Features() {
             className="font-semibold tracking-[-0.03em] leading-[1.02]"
             style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)' }}
           >
-            <span className="text-fg">Replace every tool</span>
+            <span className="text-fg">Everything the service</span>
             <br />
-            <span className="text-fg-dim">you use today.</span>
+            <span className="text-fg-dim">needs, in one place.</span>
           </h2>
           <p className="mt-6 text-base sm:text-lg text-fg-muted max-w-xl leading-relaxed">
-            Stop juggling scheduling software, paper MAR charts, training spreadsheets,
-            and CQC folders. AmpleCare handles everything — in one place.
+            No more rota on a whiteboard, MAR charts in a folder, training dates in a
+            spreadsheet and evidence scattered across three drives. Caremango keeps
+            them together and tells you what needs you first.
           </p>
         </div>
 

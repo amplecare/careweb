@@ -20,7 +20,7 @@ export function Hero() {
             <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
             <span className="text-fg">New</span>
             <span className="h-3 w-px bg-line" />
-            <span>12 AI features now live</span>
+            <span>Inspection evidence pack, built as you work</span>
             <span className="text-fg-dim group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
         </div>
@@ -30,9 +30,9 @@ export function Hero() {
           className="mt-8 text-center animate-rise font-semibold tracking-[-0.04em] leading-[0.98]"
           style={{ fontSize: 'clamp(2.75rem, 7.5vw, 6.5rem)', animationDelay: '100ms' }}
         >
-          <span className="text-fg">The care platform</span>
+          <span className="text-fg">Built around</span>
           <br />
-          <span className="text-gradient">built for the future.</span>
+          <span className="text-gradient">the registered manager.</span>
         </h1>
 
         {/* Subtitle */}
@@ -40,8 +40,9 @@ export function Hero() {
           className="mt-7 text-center animate-rise text-base sm:text-lg lg:text-xl text-fg-muted max-w-2xl mx-auto leading-relaxed"
           style={{ animationDelay: '200ms' }}
         >
-          The all-in-one platform for UK domiciliary &amp; supported living agencies.
-          Scheduling, care plans, eMAR, HR, CQC — replaced by one tool, powered by AI.
+          Rotas, care records, eMAR, DBS renewals and CQC evidence, in one place.
+          Caremango tells you what needs you today and takes the paperwork off
+          your desk — so you can get back to care.
         </p>
 
         {/* CTAs */}
@@ -53,14 +54,14 @@ export function Hero() {
             href="/signup"
             className="group inline-flex items-center gap-2 rounded-full bg-fg text-bg px-5 py-3 text-sm font-semibold hover:bg-emerald-200 transition-colors shadow-[0_0_40px_-12px_rgba(255,255,255,0.4)]"
           >
-            Start free trial
+            Start your 14-day trial
             <span className="text-bg/70 group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
           <Link
             href="#features"
             className="inline-flex items-center gap-2 rounded-full bg-bg-elev border border-line text-fg px-5 py-3 text-sm font-medium hover:border-line-bright hover:bg-bg-hover transition-all"
           >
-            Watch the demo
+            See how it works
           </Link>
         </div>
 
@@ -69,7 +70,7 @@ export function Hero() {
           className="mt-6 text-center animate-rise text-xs text-fg-dim font-mono"
           style={{ animationDelay: '400ms' }}
         >
-          14-day free trial · No credit card · Cancel anytime
+          14 days free · No card needed · Your data stays yours
         </p>
 
         {/* Product mockup */}
@@ -115,7 +116,7 @@ function ProductMockup() {
           <aside className="hidden sm:flex w-48 border-r border-line bg-bg p-4 flex-col">
             <div className="flex items-center gap-2 mb-6">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-xs">A</span>
-              <span className="text-sm font-semibold text-fg">AmpleCare</span>
+              <span className="text-sm font-semibold text-fg">Caremango</span>
             </div>
             <nav className="space-y-1">
               {[

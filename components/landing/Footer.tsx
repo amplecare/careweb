@@ -50,7 +50,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-sm">A</span>
-              <span className="text-[15px] font-semibold text-fg tracking-tight">AmpleCare</span>
+              <span className="text-[15px] font-semibold text-fg tracking-tight">Caremango</span>
             </Link>
             <p className="text-sm text-fg-muted leading-relaxed">
               The all-in-one care management platform for UK care agencies.
@@ -78,7 +78,7 @@ export function Footer() {
 
         <div className="border-t border-line py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-fg-dim">
-            © {new Date().getFullYear()} AmpleCare AI Ltd. Registered in England &amp; Wales.
+            © {new Date().getFullYear()} Caremango Ltd. Registered in England &amp; Wales.
           </p>
           <div className="flex items-center gap-5">
             <Link href="#" className="text-xs text-fg-dim hover:text-fg transition-colors">Privacy</Link>

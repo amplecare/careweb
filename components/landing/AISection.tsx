@@ -46,19 +46,21 @@ export function AISection() {
         {/* Header */}
         <div ref={ref} className={`reveal ${visible ? 'in' : ''} text-center max-w-3xl mx-auto mb-16`}>
           <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-5">
-            [ 03 · Artificial intelligence ]
+            [ 03 · Your guide, not your replacement ]
           </p>
           <h2
             className="font-semibold tracking-[-0.035em] leading-[1.02]"
             style={{ fontSize: 'clamp(2.25rem, 5.5vw, 4.5rem)' }}
           >
-            <span className="text-fg">AI that saves hours.</span>
+            <span className="text-fg">It drafts. You decide.</span>
             <br />
-            <span className="text-gradient">Humans that stay in control.</span>
+            <span className="text-gradient">Always, without exception.</span>
           </h2>
           <p className="mt-6 text-base sm:text-lg text-fg-muted leading-relaxed">
-            Every AI output — care plans, family updates, risk flags — is reviewed
-            and signed off by a registered manager before it activates.
+            A care plan drafted from a hospital discharge letter. A week of visit
+            notes summarised for a family. A quiet flag that someone's DBS lapses
+            in 30 days. Nothing reaches a care record until you have read it and
+            signed it off — that is not a setting, it is how it is built.
           </p>
         </div>
 
@@ -94,7 +96,7 @@ export function AISection() {
             href="/signup"
             className="group inline-flex items-center gap-2 rounded-full bg-fg text-bg px-5 py-3 text-sm font-semibold hover:bg-emerald-200 transition-colors shadow-[0_0_50px_-12px_rgba(255,255,255,0.4)]"
           >
-            Try AI free for 14 days
+            See what it drafts for you
             <span className="text-bg/70 group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
         </div>

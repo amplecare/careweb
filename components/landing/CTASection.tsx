@@ -32,13 +32,14 @@ export function CTASection() {
           className="font-semibold tracking-[-0.035em] leading-[1.02]"
           style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}
         >
-          <span className="text-fg">Ready to run</span>
+          <span className="text-fg">Get your evenings</span>
           <br />
-          <span className="text-gradient">care differently?</span>
+          <span className="text-gradient">back.</span>
         </h2>
         <p className="mt-7 text-base sm:text-lg text-fg-muted leading-relaxed max-w-xl mx-auto">
-          Join 500+ UK care agencies already saving time, passing inspections,
-          and delivering better care with AmpleCare AI.
+          Caremango is built for registered managers of domiciliary and supported
+          living services. Set it up in an afternoon, and let it carry the admin
+          from there.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -46,7 +47,7 @@ export function CTASection() {
             href="/signup"
             className="group inline-flex items-center gap-2 rounded-full bg-fg text-bg px-6 py-3 text-sm font-semibold hover:bg-emerald-200 transition-colors shadow-[0_0_60px_-12px_rgba(255,255,255,0.5)]"
           >
-            Start your free trial
+            Start your 14-day trial
             <span className="text-bg/70 group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
           <Link
