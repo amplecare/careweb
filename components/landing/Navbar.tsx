@@ -31,11 +31,11 @@ export function Navbar() {
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 pr-4">
-          <span className="relative flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-sm">
-            A
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-extrabold text-xs tracking-tight">
+            CM
           </span>
-          <span className="text-[15px] font-semibold text-fg tracking-tight">
-            Caremango
+          <span className="text-[17px] font-semibold text-fg tracking-tight">
+            CareMango
           </span>
         </Link>
 

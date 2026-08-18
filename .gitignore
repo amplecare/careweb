@@ -59,3 +59,5 @@ logs
 # database password in allow-listed command strings. Never commit it.
 .claude/settings.local.json
 .claude/*.local.json
+
+.vercel

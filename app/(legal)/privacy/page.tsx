@@ -10,8 +10,10 @@
  * where data is stored, and who to ask.
  */
 
+// The root layout's title template appends '· CareMango', so the brand must
+// not be repeated here.
 export const metadata = {
-  title: 'Privacy — Caremango',
+  title: 'Privacy',
 };
 
 export default function PrivacyPage() {
@@ -25,7 +27,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="leading-relaxed text-slate-600">
-        Caremango is in development and not yet open to the public. Our full
+        CareMango is in development and not yet open to the public. Our full
         privacy policy and Data Processing Agreement are being drafted for
         review before launch, so this page is not a legal document and nothing
         on it should be relied upon as one.
@@ -36,11 +38,11 @@ export default function PrivacyPage() {
           What the platform is built to hold
         </h2>
         <p className="leading-relaxed text-slate-600">
-          Caremango is care management software. By design it stores
+          CareMango is care management software. By design it stores
           personal and special-category data on behalf of the care agency using
           it: service-user records, medical details, medication administration,
           visit logs, incidents, and staff HR records including DBS status.
-          The agency is the data controller; Caremango is the processor.
+          The agency is the data controller; CareMango is the processor.
         </p>
       </section>
 

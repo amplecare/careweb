@@ -111,12 +111,12 @@ export function Sidebar({ mobileOpen, onCloseMobile, organisation }: SidebarProp
       {/* Brand row */}
       <div className="flex items-center justify-between px-5 py-5 border-b border-slate-800/60">
         <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-teal-700 text-white font-extrabold">
-            A
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-teal-700 text-white font-extrabold text-sm tracking-tight">
+            CM
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white leading-none truncate">
-              Caremango
+            <p className="text-base font-semibold text-white leading-none truncate">
+              CareMango
             </p>
             <p className="mt-0.5 text-[10px] uppercase tracking-widest text-slate-500 truncate">
               {organisation.name}

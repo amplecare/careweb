@@ -44,7 +44,7 @@ export default function DashboardNotFound() {
           This part isn&apos;t built yet
         </h1>
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-slate-500">
-          Caremango ships in ten phases. The navigation shows the whole
+          CareMango ships in ten phases. The navigation shows the whole
           product so you can see where everything will live — but this screen
           is still on the way.
         </p>

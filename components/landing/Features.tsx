@@ -101,7 +101,7 @@ export function Features() {
           </h2>
           <p className="mt-6 text-base sm:text-lg text-fg-muted max-w-xl leading-relaxed">
             No more rota on a whiteboard, MAR charts in a folder, training dates in a
-            spreadsheet and evidence scattered across three drives. Caremango keeps
+            spreadsheet and evidence scattered across three drives. CareMango keeps
             them together and tells you what needs you first.
           </p>
         </div>

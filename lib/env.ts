@@ -97,7 +97,7 @@ if (!publicParsed.success || !serverParsed.success) {
   throw new Error(
     [
       '',
-      '❌ Invalid or missing environment variables for Caremango:',
+      '❌ Invalid or missing environment variables for CareMango:',
       ...issues,
       '',
       '👉 Copy .env.example to .env.local and fill in real values.',

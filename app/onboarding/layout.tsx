@@ -39,11 +39,11 @@ export default async function OnboardingLayout({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 sm:px-8 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-teal-600 text-white font-bold text-sm">
-              A
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-teal-600 text-white font-extrabold text-xs tracking-tight">
+              CM
             </span>
-            <span className="text-base font-semibold text-slate-900 tracking-tight">
-              Caremango
+            <span className="text-lg font-semibold text-slate-900 tracking-tight">
+              CareMango
             </span>
           </Link>
 
@@ -61,7 +61,7 @@ export default async function OnboardingLayout({
       </main>
 
       <footer className="border-t border-slate-200 bg-white px-5 py-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Caremango Ltd · Need help?{' '}
+        © {new Date().getFullYear()} CareMango Ltd · Need help?{' '}
         <a href="mailto:support@caremango.ai" className="text-teal-700 hover:underline">
           support@caremango.ai
         </a>

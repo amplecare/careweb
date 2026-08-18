@@ -29,7 +29,7 @@ export default function LoginPage({
       subtitle="Sign in to get back to your dashboard."
       footer={
         <span>
-          New to Caremango?{' '}
+          New to CareMango?{' '}
           <Link href="/signup" className="font-medium text-brand-600 hover:underline">
             Start your 14-day trial
           </Link>

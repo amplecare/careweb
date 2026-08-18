@@ -37,7 +37,7 @@ export function CTASection() {
           <span className="text-gradient">back.</span>
         </h2>
         <p className="mt-7 text-base sm:text-lg text-fg-muted leading-relaxed max-w-xl mx-auto">
-          Caremango is built for registered managers of domiciliary and supported
+          CareMango is built for registered managers of domiciliary and supported
           living services. Set it up in an afternoon, and let it carry the admin
           from there.
         </p>

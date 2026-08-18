@@ -90,7 +90,7 @@ export function ActivityFeed({ entries, staffNames, limit = 6 }: ActivityFeedPro
             const Icon = s.icon;
             const actor =
               (entry.user_id ? staffNames[entry.user_id] : null) ??
-              (entry.user_id ? 'A team member' : 'Caremango');
+              (entry.user_id ? 'A team member' : 'CareMango');
 
             return (
               <li key={entry.id} className="flex items-center gap-3 px-5 py-3">

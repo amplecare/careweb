@@ -41,7 +41,7 @@ export function Hero() {
           style={{ animationDelay: '200ms' }}
         >
           Rotas, care records, eMAR, DBS renewals and CQC evidence, in one place.
-          Caremango tells you what needs you today and takes the paperwork off
+          CareMango tells you what needs you today and takes the paperwork off
           your desk — so you can get back to care.
         </p>
 
@@ -115,8 +115,8 @@ function ProductMockup() {
           {/* Sidebar */}
           <aside className="hidden sm:flex w-48 border-r border-line bg-bg p-4 flex-col">
             <div className="flex items-center gap-2 mb-6">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-xs">A</span>
-              <span className="text-sm font-semibold text-fg">Caremango</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-extrabold text-[11px] tracking-tight">CM</span>
+              <span className="text-base font-semibold text-fg">CareMango</span>
             </div>
             <nav className="space-y-1">
               {[

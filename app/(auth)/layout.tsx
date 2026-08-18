@@ -54,10 +54,10 @@ export default function AuthLayout({
         {/* Top: wordmark */}
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-base">
-              A
+            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-extrabold text-sm tracking-tight">
+              CM
             </span>
-            <span className="text-base font-semibold tracking-tight">Caremango</span>
+            <span className="text-lg font-semibold tracking-tight">CareMango</span>
           </Link>
         </div>
 
@@ -102,11 +102,11 @@ export default function AuthLayout({
         {/* Mobile-only top brand bar (since the left panel is hidden) */}
         <div className="lg:hidden border-b border-slate-200 bg-white px-5 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-teal-600 text-white font-bold text-sm">
-              A
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-teal-600 text-white font-extrabold text-xs tracking-tight">
+              CM
             </span>
-            <span className="text-base font-semibold text-slate-900 tracking-tight">
-              Caremango
+            <span className="text-lg font-semibold text-slate-900 tracking-tight">
+              CareMango
             </span>
           </Link>
           <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-900">
@@ -123,7 +123,7 @@ export default function AuthLayout({
 
         {/* Footer line (mobile + desktop) */}
         <div className="border-t border-slate-200 bg-white px-5 py-4 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Caremango Ltd · {' '}
+          © {new Date().getFullYear()} CareMango Ltd · {' '}
           <Link href="/privacy" className="hover:text-slate-900">Privacy</Link>{' · '}
           <Link href="/terms" className="hover:text-slate-900">Terms</Link>
         </div>

@@ -31,7 +31,7 @@ export default function AILayerPage() {
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">AI layer</h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Caremango becomes the intelligence layer behind care delivery, safety, and operations,
+          CareMango becomes the intelligence layer behind care delivery, safety, and operations,
           with every AI action reviewed, auditable, and controlled by the agency.
         </p>
       </header>

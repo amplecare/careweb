@@ -192,7 +192,7 @@ describe('<ActivityFeed />', () => {
     expect(screen.getByText(/added a client/)).toBeInTheDocument();
   });
 
-  test('attributes system rows to Caremango when there is no user', () => {
+  test('attributes system rows to CareMango when there is no user', () => {
     render(
       <ActivityFeed
         entries={[
@@ -207,7 +207,7 @@ describe('<ActivityFeed />', () => {
         staffNames={staffNames}
       />,
     );
-    expect(screen.getByText('Caremango')).toBeInTheDocument();
+    expect(screen.getByText('CareMango')).toBeInTheDocument();
   });
 
   test('falls back gracefully for an unknown user id', () => {

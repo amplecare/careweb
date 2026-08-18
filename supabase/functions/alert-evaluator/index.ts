@@ -1,6 +1,6 @@
 // supabase/functions/alert-evaluator/index.ts
 //
-// Edge Function: Caremango — alert evaluator.
+// Edge Function: CareMango — alert evaluator.
 // Runs every 15 minutes via pg_cron + supabase.schedule. For each active
 // organisation, evaluates the alert_rules and inserts alerts +
 // notifications for any threshold breach.

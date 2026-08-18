@@ -5,8 +5,10 @@
  * because someone might rely on it. Phase 10 covers the drafted documents.
  */
 
+// The root layout's title template appends '· CareMango', so the brand must
+// not be repeated here.
 export const metadata = {
-  title: 'Terms — Caremango',
+  title: 'Terms',
 };
 
 export default function TermsPage() {
@@ -20,7 +22,7 @@ export default function TermsPage() {
       </div>
 
       <p className="leading-relaxed text-slate-600">
-        Caremango has not launched. Our terms of service, acceptable use
+        CareMango has not launched. Our terms of service, acceptable use
         policy and service-level commitments are being drafted for review
         before the platform opens to customers. This page is a placeholder, not
         a contract, and creates no obligations on either side.
