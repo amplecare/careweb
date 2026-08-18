@@ -1,8 +1,59 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+/**
+ * The headline alternates between two statements of what Caremango is.
+ *
+ * Each is split across two lines so both render at exactly the same height —
+ * swapping text in the largest element on the page would otherwise shift
+ * everything below it on every cycle, which reads as a glitch and hurts CLS.
+ */
+const HEADLINES = [
+  { lead: 'Built around', accent: 'the registered manager.' },
+  { lead: 'The care platform built', accent: 'for the future.' },
+] as const;
+
+/** Long enough to read twice without noticing the loop. */
+const HEADLINE_MS = 4500;
+const FADE_MS = 500;
+
+function useRotatingHeadline() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    // Honour the OS setting: for anyone with vestibular sensitivity, text
+    // that changes on its own is exactly the kind of motion to suppress. They
+    // simply keep the first headline.
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let fadeTimer: ReturnType<typeof setTimeout>;
+
+    const cycle = setInterval(() => {
+      setVisible(false);
+      fadeTimer = setTimeout(() => {
+        setIndex((i) => (i + 1) % HEADLINES.length);
+        setVisible(true);
+      }, FADE_MS);
+    }, HEADLINE_MS);
+
+    return () => {
+      clearInterval(cycle);
+      clearTimeout(fadeTimer);
+    };
+  }, []);
+
+  return { headline: HEADLINES[index]!, visible };
+}
+
 export function Hero() {
+  const { headline, visible } = useRotatingHeadline();
+
   return (
     <section className="relative overflow-hidden bg-bg pt-32 sm:pt-40 pb-12 sm:pb-20">
       {/* Background layers */}
@@ -30,9 +81,17 @@ export function Hero() {
           className="mt-8 text-center animate-rise font-semibold tracking-[-0.04em] leading-[0.98]"
           style={{ fontSize: 'clamp(2.75rem, 7.5vw, 6.5rem)', animationDelay: '100ms' }}
         >
-          <span className="text-fg">Built around</span>
-          <br />
-          <span className="text-gradient">the registered manager.</span>
+          {/* aria-live is deliberately off: a headline that re-announces
+              itself every few seconds would be miserable with a screen
+              reader. The text is present and readable at all times. */}
+          <span
+            className="block transition-opacity ease-out"
+            style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
+          >
+            <span className="text-fg">{headline.lead}</span>
+            <br />
+            <span className="text-gradient">{headline.accent}</span>
+          </span>
         </h1>
 
         {/* Subtitle */}
