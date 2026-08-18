@@ -4,7 +4,7 @@ import { Stats } from '@/components/landing/Stats';
 import { Features } from '@/components/landing/Features';
 import { AISection } from '@/components/landing/AISection';
 import { Pricing } from '@/components/landing/Pricing';
-import { Testimonials } from '@/components/landing/Testimonials';
+// import { Testimonials } from '@/components/landing/Testimonials';
 import { CTASection } from '@/components/landing/CTASection';
 import { Footer } from '@/components/landing/Footer';
 
@@ -21,7 +21,12 @@ export default function HomePage() {
       <Features />
       <AISection />
       <Pricing />
-      <Testimonials />
+      {/*
+        Testimonials are held back from the live site: the three reviews in
+        Testimonials.tsx are invented, attributed to named individuals, and
+        include a "CQC rated us Outstanding" claim that never happened.
+        Re-enable once real, permissioned customer quotes exist.
+      */}
       <CTASection />
       <Footer />
     </main>
