@@ -22,11 +22,11 @@ const admin = createClient(url, serviceKey, {
 });
 
 const stamp = Date.now();
-const adminEmail = `onb-e2e-${stamp}@amplecare.test`;
-const rmEmail    = `onb-rm-${stamp}@amplecare.test`;
+const adminEmail = `onb-e2e-${stamp}@caremango.test`;
+const rmEmail    = `onb-rm-${stamp}@caremango.test`;
 const teamEmails = [
-  `onb-c1-${stamp}@amplecare.test`,
-  `onb-c2-${stamp}@amplecare.test`,
+  `onb-c1-${stamp}@caremango.test`,
+  `onb-c2-${stamp}@caremango.test`,
 ];
 const password   = `Test-${stamp}-Aa1!`;
 const cleanupUserIds = [];
@@ -163,7 +163,7 @@ try {
   // STEP 3 — saveRegisteredManager (Case B: someone else)
   //
   // We use createUser instead of inviteUserByEmail because the test mailbox
-  // is fake (@amplecare.test) — invite would queue an undeliverable email and
+  // is fake (@caremango.test) — invite would queue an undeliverable email and
   // can be rate-limited by Supabase. In production the action calls
   // inviteUserByEmail which sends a real magic link.
   // ===========================================================================

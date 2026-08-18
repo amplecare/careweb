@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 9
+-- Caremango — Migration 9
 -- Wire realtime broadcasts for the tables the dashboard subscribes to.
 --
 -- Supabase's `supabase_realtime` publication is what drives `.channel(...).on(

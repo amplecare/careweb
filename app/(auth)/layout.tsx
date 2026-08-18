@@ -19,16 +19,16 @@ import Link from 'next/link';
 
 const valueProps = [
   {
-    title: 'All-in-one platform',
-    body: 'Replace scheduling, eMAR, HR, and CQC tools with a single connected app.',
+    title: 'One place for the whole service',
+    body: 'Rotas, care records, eMAR and staff compliance, instead of four systems and a spreadsheet.',
   },
   {
-    title: 'AI you can trust',
-    body: '12 AI features, every one of them human-reviewed before it activates.',
+    title: 'It drafts, you decide',
+    body: 'Care plans and family updates come to you as drafts. Nothing reaches a record unsigned.',
   },
   {
-    title: 'CQC-ready from day one',
-    body: 'Live compliance dashboard, evidence packs, and audit trail for inspection day.',
+    title: 'Ready for inspection day',
+    body: 'Your evidence pack builds itself as you work, so the folder is never a weekend job.',
   },
 ];
 
@@ -57,22 +57,22 @@ export default function AuthLayout({
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-bg font-bold text-base">
               A
             </span>
-            <span className="text-base font-semibold tracking-tight">AmpleCare</span>
+            <span className="text-base font-semibold tracking-tight">Caremango</span>
           </Link>
         </div>
 
         {/* Middle: tagline + value props */}
         <div className="relative z-10 max-w-md">
           <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-5">
-            [ Powered by AI · Controlled by You ]
+            [ Manager · Guided · Optimised ]
           </p>
           <h2
             className="font-semibold tracking-[-0.03em] leading-[1.05]"
             style={{ fontSize: 'clamp(2rem, 3.4vw, 3.25rem)' }}
           >
-            The care platform built
+            Built around
             <br />
-            <span className="text-gradient">for the future.</span>
+            <span className="text-gradient">the registered manager.</span>
           </h2>
 
           <ul className="mt-10 space-y-5">
@@ -92,7 +92,7 @@ export default function AuthLayout({
 
         {/* Bottom: trust line */}
         <div className="relative z-10 text-xs font-mono text-fg-dim">
-          [ Trusted by 500+ UK care agencies · GDPR &amp; CQC ready ]
+          [ UK data residency · GDPR &amp; CQC ready ]
         </div>
       </aside>
 
@@ -106,7 +106,7 @@ export default function AuthLayout({
               A
             </span>
             <span className="text-base font-semibold text-slate-900 tracking-tight">
-              AmpleCare
+              Caremango
             </span>
           </Link>
           <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-900">
@@ -123,7 +123,7 @@ export default function AuthLayout({
 
         {/* Footer line (mobile + desktop) */}
         <div className="border-t border-slate-200 bg-white px-5 py-4 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} AmpleCare AI Ltd · {' '}
+          © {new Date().getFullYear()} Caremango Ltd · {' '}
           <Link href="/privacy" className="hover:text-slate-900">Privacy</Link>{' · '}
           <Link href="/terms" className="hover:text-slate-900">Terms</Link>
         </div>

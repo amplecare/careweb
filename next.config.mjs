@@ -1,5 +1,5 @@
 /**
- * Next.js configuration for AmpleCare AI.
+ * Next.js configuration for Caremango.
  *
  * App Router is enabled by default in Next 14. Image domains for Supabase
  * Storage are whitelisted so we can render uploads from the avatars / docs /

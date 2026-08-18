@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 3
+-- Caremango — Migration 3
 -- Compliance (incidents, policies, DoLS, CQC evidence), supported living
 -- (outcomes, tenancies, behaviour), finance (invoices, payroll, Xero),
 -- AI infrastructure (ai_jobs, audit_logs), alerts engine, generic stores
@@ -695,7 +695,7 @@ CREATE POLICY tenant_isolation_webhooks ON webhooks
   WITH CHECK (organisation_id = public.get_user_organisation_id());
 
 -- =============================================================================
--- HOMECARECONNECT.CO.UK (AmpleCare Connect)
+-- HOMECARECONNECT.CO.UK (Caremango Connect)
 -- =============================================================================
 
 -- connect_agency_profiles — one row per organisation, auto-created by trigger.

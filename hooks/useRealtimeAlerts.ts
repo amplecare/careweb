@@ -7,7 +7,7 @@
  *     50, ordered newest first).
  *   - Subscribes to INSERTs via `subscribeToAlerts`.
  *   - Plays a subtle notification chime on new `critical` severity alerts,
- *     opt-in per user via localStorage flag `amplecare:alert-sounds`.
+ *     opt-in per user via localStorage flag `caremango:alert-sounds`.
  *   - Exposes `markResolved(id)` which UPDATEs the row (RLS pins the write
  *     to the org).
  */
@@ -25,7 +25,7 @@ interface UseRealtimeAlertsResult {
   refresh: () => Promise<void>;
 }
 
-const SOUND_PREFERENCE_KEY = 'amplecare:alert-sounds';
+const SOUND_PREFERENCE_KEY = 'caremango:alert-sounds';
 const LIMIT = 50;
 
 /**

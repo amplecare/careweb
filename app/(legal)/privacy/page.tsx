@@ -11,7 +11,7 @@
  */
 
 export const metadata = {
-  title: 'Privacy — AmpleCare AI',
+  title: 'Privacy — Caremango',
 };
 
 export default function PrivacyPage() {
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="leading-relaxed text-slate-600">
-        AmpleCare AI is in development and not yet open to the public. Our full
+        Caremango is in development and not yet open to the public. Our full
         privacy policy and Data Processing Agreement are being drafted for
         review before launch, so this page is not a legal document and nothing
         on it should be relied upon as one.
@@ -36,11 +36,11 @@ export default function PrivacyPage() {
           What the platform is built to hold
         </h2>
         <p className="leading-relaxed text-slate-600">
-          AmpleCare AI is care management software. By design it stores
+          Caremango is care management software. By design it stores
           personal and special-category data on behalf of the care agency using
           it: service-user records, medical details, medication administration,
           visit logs, incidents, and staff HR records including DBS status.
-          The agency is the data controller; AmpleCare AI is the processor.
+          The agency is the data controller; Caremango is the processor.
         </p>
       </section>
 
@@ -63,10 +63,10 @@ export default function PrivacyPage() {
           If you need our data-protection position in writing ahead of the
           published policy — for a procurement process or a DPIA — email{' '}
           <a
-            href="mailto:hello@amplecare.co.uk"
+            href="mailto:hello@caremango.co.uk"
             className="font-semibold text-teal-700 hover:underline"
           >
-            hello@amplecare.co.uk
+            hello@caremango.co.uk
           </a>
           .
         </p>

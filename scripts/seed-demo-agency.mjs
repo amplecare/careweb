@@ -19,7 +19,7 @@ loadEnv({ path: '.env.local' });
 // Credentials come from the environment so a working login never lives in
 // source control. Both are set in .env.local (gitignored); .env.example
 // documents them.
-const EMAIL = process.env.DEMO_EMAIL ?? 'demo@amplecare.co.uk';
+const EMAIL = process.env.DEMO_EMAIL ?? 'demo@caremango.co.uk';
 const PASSWORD = process.env.DEMO_PASSWORD;
 
 if (!PASSWORD) {

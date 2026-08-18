@@ -84,7 +84,7 @@ Asserts trial banner colour thresholds, dismiss-state, and that
 - [ ] Step 2 — Medical: defaults Funding=Private, Status=Active
 - [ ] Step 2 — Add ≤ 20 secondary conditions via Enter / + button
 - [ ] Step 3 — Exactly one NOK enforced before submit
-- [ ] localStorage `amplecare:new-client-draft` is wiped after successful submit
+- [ ] localStorage `caremango:new-client-draft` is wiped after successful submit
 - [ ] Refresh mid-wizard resumes at the same step
 - [ ] On submit → service_user + contacts + family_members rows created
 - [ ] Audit row written with `action=INSERT entity_type=service_user`
@@ -146,7 +146,7 @@ DB_PASSWORD='…' RUN_DB_TESTS=1 npm test -- --testPathPatterns="phase2/document
 - [ ] `useRealtimeAlerts` drops rows from local state on optimistic resolve
       and rolls back on RLS-blocked writes
 - [ ] WebAudio chime plays on `critical` severity inserts **only** when
-      `localStorage['amplecare:alert-sounds'] === '1'`
+      `localStorage['caremango:alert-sounds'] === '1'`
 
 **Scripted shortcut**
 

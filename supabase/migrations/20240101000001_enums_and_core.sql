@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 1
+-- Caremango — Migration 1
 -- Core foundation: ENUM types, organisations, branches, users, and the
 -- get_user_organisation_id() helper used by every downstream RLS policy.
 --

@@ -81,7 +81,7 @@ export const STEPS = [
   { key: 'ready',        label: 'Ready' },
 ] as const;
 
-const LS_KEY = 'amplecare:onboarding-step';
+const LS_KEY = 'caremango:onboarding-step';
 
 // ---------------------------------------------------------------------------
 // Component
@@ -262,7 +262,7 @@ export function Wizard({ initialState, initialStep }: WizardProps) {
       {/* Header */}
       <div className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-          Welcome to AmpleCare
+          Welcome to Caremango
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           {step === STEPS.length - 1

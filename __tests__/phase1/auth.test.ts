@@ -72,7 +72,7 @@ describeMaybe('Phase 1 auth flow (integration)', () => {
 
   test('signup creates organisation, user, branch, and connect_agency_profile', async () => {
     const stamp = Date.now();
-    const email = `jest-signup-${stamp}@amplecare.test`;
+    const email = `jest-signup-${stamp}@caremango.test`;
     const password = `Test-${stamp}-Aa1!`;
 
     // 1. auth.users
@@ -160,7 +160,7 @@ describeMaybe('Phase 1 auth flow (integration)', () => {
 
   test('login returns a valid session (signInWithPassword)', async () => {
     const stamp = Date.now();
-    const email = `jest-login-${stamp}@amplecare.test`;
+    const email = `jest-login-${stamp}@caremango.test`;
     const password = `Test-${stamp}-Aa1!`;
 
     const { data: signUp } = await admin.auth.admin.createUser({
@@ -181,7 +181,7 @@ describeMaybe('Phase 1 auth flow (integration)', () => {
 
   test('logout clears the session', async () => {
     const stamp = Date.now();
-    const email = `jest-logout-${stamp}@amplecare.test`;
+    const email = `jest-logout-${stamp}@caremango.test`;
     const password = `Test-${stamp}-Aa1!`;
 
     const { data: signUp } = await admin.auth.admin.createUser({
@@ -208,8 +208,8 @@ describeMaybe('Phase 1 auth flow (integration)', () => {
   test('Organisation A user cannot read Organisation B data (RLS)', async () => {
     const stampA = Date.now();
     const stampB = stampA + 1;
-    const emailA = `jest-rls-a-${stampA}@amplecare.test`;
-    const emailB = `jest-rls-b-${stampB}@amplecare.test`;
+    const emailA = `jest-rls-a-${stampA}@caremango.test`;
+    const emailB = `jest-rls-b-${stampB}@caremango.test`;
     const password = `Test-${stampA}-Aa1!`;
 
     // Provision two completely separate orgs

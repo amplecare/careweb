@@ -198,7 +198,7 @@ describe('<UpgradePrompt />', () => {
     // go to a real inbox rather than a 404.
     expect(screen.getByRole('link', { name: /Contact sales/i })).toHaveAttribute(
       'href',
-      'mailto:hello@amplecare.co.uk?subject=Enterprise%20enquiry',
+      'mailto:hello@caremango.co.uk?subject=Enterprise%20enquiry',
     );
   });
 });

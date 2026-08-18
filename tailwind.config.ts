@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Tailwind configuration for AmpleCare AI.
+ * Tailwind configuration for Caremango.
  * Dark mode is class-based so we can toggle via a user preference toggle
  * rather than blindly following the OS setting.
  */

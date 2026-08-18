@@ -27,5 +27,5 @@ process.env.STRIPE_PRICE_ID_ENTERPRISE ??= 'price_test_enterprise';
 process.env.OPENAI_API_KEY ??= 'sk-test';
 process.env.ANTHROPIC_API_KEY ??= 'sk-ant-test';
 process.env.RESEND_API_KEY ??= 're_test';
-process.env.RESEND_FROM_EMAIL ??= 'test@amplecare.test';
+process.env.RESEND_FROM_EMAIL ??= 'test@caremango.test';
 process.env.GOOGLE_MAPS_API_KEY ??= 'test-maps-key';

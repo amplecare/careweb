@@ -1,4 +1,4 @@
-# AmpleCare AI — Full Product Specification
+# Caremango — Full Product Specification
 Version 1.0 | Confidential
 
 ---
@@ -6,7 +6,7 @@ Version 1.0 | Confidential
 ## 1. PRODUCT OVERVIEW
 
 ### Vision
-AmpleCare AI is the most powerful all-in-one care management platform for UK domiciliary and supported living agencies. It replaces every tool an agency currently uses — scheduling software, paper MAR charts, compliance folders, HR systems, billing tools — with one connected platform powered by AI.
+Caremango is the most powerful all-in-one care management platform for UK domiciliary and supported living agencies. It replaces every tool an agency currently uses — scheduling software, paper MAR charts, compliance folders, HR systems, billing tools — with one connected platform powered by AI.
 
 ### Mission
 To give every care agency in the UK — from startup to enterprise — the technology to deliver outstanding, compliant, person-centred care while running a profitable, efficient business.
@@ -15,7 +15,7 @@ To give every care agency in the UK — from startup to enterprise — the techn
 Powered by AI. Controlled by You.
 
 ### The Ecosystem
-- **AmpleCare AI** (ampelcareai.com) — B2B care management platform
+- **Caremango** (ampelcareai.com) — B2B care management platform
 - **Homecareconnect.co.uk** — Consumer-facing care directory and lead generation engine
 
 ### Three Apps. One Connected Platform.
@@ -1341,7 +1341,7 @@ Everything in Business plus:
 
 ---
 
-### AMPLECARE CONNECT / HOMECARECONNECT.CO.UK TABLES
+### CAREMANGO CONNECT / HOMECARECONNECT.CO.UK TABLES
 
 #### connect_agency_profiles
 - id uuid PK
@@ -1431,7 +1431,7 @@ Everything in Business plus:
 ## 8. HOMECARECONNECT.CO.UK
 
 ### Overview
-Consumer-facing care directory. Families find and contact home care agencies across the UK. Powered by AmpleCare AI agency data. Leads distributed back to agency dashboards in real time.
+Consumer-facing care directory. Families find and contact home care agencies across the UK. Powered by Caremango agency data. Leads distributed back to agency dashboards in real time.
 
 ### What Families Can Do
 - Search for home care by postcode
@@ -1460,7 +1460,7 @@ More agencies → bigger directory → more families → more leads → more Bus
 ## 9. COMING SOON ROADMAP
 
 ### Phase 2 — Platform Extensions
-- Staff training & e-learning portal (mandatory training completed inside AmpleCare AI, certificates auto-uploaded)
+- Staff training & e-learning portal (mandatory training completed inside Caremango, certificates auto-uploaded)
 - Everything Care Online integration
 - CPD tracking (continuous professional development per carer)
 - Digital signatures (care plans, contracts, risk assessments)
@@ -1528,7 +1528,7 @@ More agencies → bigger directory → more families → more leads → more Bus
 
 ## 12. KEY DIFFERENTIATORS vs COMPETITION
 
-| Feature | AmpleCare AI | Carevision | Log my Care | UniqueIQ | Carems |
+| Feature | Caremango | Carevision | Log my Care | UniqueIQ | Carems |
 |---|---|---|---|---|---|
 | Truly all-in-one | ✅ | Partial | Partial | Partial | Partial |
 | AI care plan generation | ✅ | ❌ | ❌ | ❌ | ❌ |

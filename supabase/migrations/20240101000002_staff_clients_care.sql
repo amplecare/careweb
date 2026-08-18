@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 2
+-- Caremango — Migration 2
 -- Staff & HR, clients (service users), care delivery (visits, care plans,
 -- risk assessments), and medication management.
 --

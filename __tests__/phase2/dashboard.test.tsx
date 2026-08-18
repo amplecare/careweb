@@ -67,7 +67,7 @@ describe('<TrialBanner />', () => {
   });
 
   test('disappears after the user dismisses it', () => {
-    sessionStorage.setItem('amplecare:trial-banner-dismissed', '1');
+    sessionStorage.setItem('caremango:trial-banner-dismissed', '1');
     const { container } = render(<TrialBanner daysLeft={3} />);
     expect(container.firstChild).toBeNull();
   });

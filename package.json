@@ -1,8 +1,8 @@
 {
-  "name": "amplecare-ai",
+  "name": "caremango",
   "version": "0.1.0",
   "private": true,
-  "description": "AmpleCare AI \u2014 all-in-one care management platform for UK domiciliary and supported living agencies.",
+  "description": "Caremango \u2014 all-in-one care management platform for UK domiciliary and supported living agencies.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

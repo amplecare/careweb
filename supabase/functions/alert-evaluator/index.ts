@@ -1,6 +1,6 @@
 // supabase/functions/alert-evaluator/index.ts
 //
-// Edge Function: AmpleCare AI — alert evaluator.
+// Edge Function: Caremango — alert evaluator.
 // Runs every 15 minutes via pg_cron + supabase.schedule. For each active
 // organisation, evaluates the alert_rules and inserts alerts +
 // notifications for any threshold breach.
@@ -8,7 +8,7 @@
 // Schedule (run from the Supabase SQL editor once after deploy):
 //
 //   select cron.schedule(
-//     'amplecare-alert-evaluator',
+//     'caremango-alert-evaluator',
 //     '* / 15 * * * *',
 //     $$
 //       select net.http_post(

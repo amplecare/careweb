@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 4
+-- Caremango — Migration 4
 -- Supabase Storage buckets + tenant-scoped RLS for object storage.
 --
 -- We define five buckets, each used by a specific feature surface:

@@ -52,7 +52,7 @@ interface DashboardShellProps {
   children: ReactNode;
 }
 
-const ACTIVE_BRANCH_KEY = 'amplecare:active-branch';
+const ACTIVE_BRANCH_KEY = 'caremango:active-branch';
 
 export function DashboardShell({
   organisation,

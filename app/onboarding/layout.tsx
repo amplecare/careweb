@@ -43,7 +43,7 @@ export default async function OnboardingLayout({
               A
             </span>
             <span className="text-base font-semibold text-slate-900 tracking-tight">
-              AmpleCare
+              Caremango
             </span>
           </Link>
 
@@ -61,9 +61,9 @@ export default async function OnboardingLayout({
       </main>
 
       <footer className="border-t border-slate-200 bg-white px-5 py-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} AmpleCare AI Ltd · Need help?{' '}
-        <a href="mailto:support@amplecare.ai" className="text-teal-700 hover:underline">
-          support@amplecare.ai
+        © {new Date().getFullYear()} Caremango Ltd · Need help?{' '}
+        <a href="mailto:support@caremango.ai" className="text-teal-700 hover:underline">
+          support@caremango.ai
         </a>
       </footer>
     </div>

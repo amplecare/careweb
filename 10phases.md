@@ -1,4 +1,4 @@
-# AmpleCare AI — 10-Phase Build Plan
+# Caremango — 10-Phase Build Plan
 
 ---
 
@@ -125,7 +125,7 @@ Full HR system. Every carer has a complete profile. DBS and right to work never 
 - Offline queue — jobs process when signal returns
 
 ### Deliverable
-The agency runs its full daily operations on AmpleCare AI. Visits are scheduled, logged, and tracked in real time. Carers use the mobile app on the ground.
+The agency runs its full daily operations on Caremango. Visits are scheduled, logged, and tracked in real time. Carers use the mobile app on the ground.
 
 ---
 
@@ -285,12 +285,12 @@ The agency has a live compliance score, 170+ policies, and a fully wired alert s
 - Scheduled report delivery via email
 
 ### Deliverable
-Medication is managed digitally end to end. Invoices generate automatically from visit data. Payroll calculates itself. The agency runs its finances on AmpleCare AI.
+Medication is managed digitally end to end. Invoices generate automatically from visit data. Payroll calculates itself. The agency runs its finances on Caremango.
 
 ---
 
 ## PHASE 8 — AI Layer
-**Goal:** AmpleCare AI becomes the most intelligent care platform in the UK market.
+**Goal:** Caremango becomes the most intelligent care platform in the UK market.
 
 ### What Gets Built
 
@@ -369,7 +369,7 @@ Medication is managed digitally end to end. Invoices generate automatically from
 - Escalation if no action taken
 
 ### Deliverable
-The AI layer is live. AmpleCare AI now does things no competitor does. Care plans generate in seconds. Notes write themselves. Compliance monitors itself. Scheduling thinks for itself.
+The AI layer is live. Caremango now does things no competitor does. Care plans generate in seconds. Notes write themselves. Compliance monitors itself. Scheduling thinks for itself.
 
 ---
 
@@ -426,7 +426,7 @@ Families are connected to their loved ones care in real time. Supported living a
 ---
 
 ## PHASE 10 — Homecareconnect.co.uk & Launch
-**Goal:** The consumer directory is live. The flywheel starts turning. AmpleCare AI launches to market.
+**Goal:** The consumer directory is live. The flywheel starts turning. Caremango launches to market.
 
 ### What Gets Built
 
@@ -440,13 +440,13 @@ Families are connected to their loved ones care in real time. Supported living a
 - Lead status tracking — assigned, contacted, converted
 - Source tracking — organic, paid, partner, social worker, hospital
 - Referral partner portal — hospital discharge teams, social workers, GP surgeries
-- connect_agency_profiles auto-populated from AmpleCare AI org data
+- connect_agency_profiles auto-populated from Caremango org data
 - Placement logic by tier:
   - Basic — listed, standard placement, no inbound leads
   - Business — priority placement, 3 leads/month, full featured profile
   - Enterprise — top placement, unlimited leads, multi-branch profiles
-- Lead analytics dashboard inside AmpleCare AI (Business+)
-- Agency profile management from within AmpleCare AI
+- Lead analytics dashboard inside Caremango (Business+)
+- Agency profile management from within Caremango
 - Connect reviews system
 - Connect referral partner management
 - Connect lead assignment engine
@@ -469,7 +469,7 @@ Families are connected to their loved ones care in real time. Supported living a
 - CQC compliance review of all clinical features
 
 ### Deliverable
-AmpleCare AI is live. Homecareconnect.co.uk is live. Agencies can sign up, start their trial, and run their full care business on day one. The flywheel between the platform and the directory starts turning.
+Caremango is live. Homecareconnect.co.uk is live. Agencies can sign up, start their trial, and run their full care business on day one. The flywheel between the platform and the directory starts turning.
 
 ---
 

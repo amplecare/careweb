@@ -20,7 +20,7 @@ interface TrialBannerProps {
   daysLeft: number;
 }
 
-const DISMISS_KEY = 'amplecare:trial-banner-dismissed';
+const DISMISS_KEY = 'caremango:trial-banner-dismissed';
 
 function tone(daysLeft: number) {
   if (daysLeft >= 7) {

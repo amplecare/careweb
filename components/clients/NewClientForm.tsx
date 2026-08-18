@@ -38,7 +38,7 @@ import type { OrganisationData } from '@/lib/features/context';
 import { useOrganisation } from '@/lib/features/context';
 
 const STEPS = ['Personal', 'Medical & Care', 'Contacts'] as const;
-const DRAFT_KEY = 'amplecare:new-client-draft';
+const DRAFT_KEY = 'caremango:new-client-draft';
 
 interface NewClientFormProps {
   branches: Array<{ id: string; name: string; isMain: boolean }>;

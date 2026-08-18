@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 5
+-- Caremango — Migration 5
 -- Storage buckets v2: align with productspec.md.
 --
 -- The previous migration (00004_storage_buckets) created 5 generic buckets

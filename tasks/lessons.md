@@ -1,4 +1,4 @@
-# Lessons learned — AmpleCare AI
+# Lessons learned — Caremango
 
 Running log of patterns that cost time so we don't pay the same tax twice. Each entry: **Pattern**, **Why it bit us**, **Rule**.
 

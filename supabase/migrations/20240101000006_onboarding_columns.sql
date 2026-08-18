@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 6
+-- Caremango — Migration 6
 -- Onboarding columns on organisations.
 --
 -- Adds two nullable columns used exclusively by the post-signup wizard:

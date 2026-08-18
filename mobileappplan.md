@@ -1,6 +1,6 @@
-# AmpleCare Carer App — Complete Plan
+# Caremango Carer App — Complete Plan
 
-**Repo:** `github.com/amplecare/caremobileapp`
+**Repo:** `github.com/caremango/caremobileapp`
 **Platform:** React Native (Expo) — iOS + Android
 **Backend:** the same Supabase project as the web app
 **Status:** plan only, no code yet. Core builds in Phase 4.

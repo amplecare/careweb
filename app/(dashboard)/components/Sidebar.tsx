@@ -116,7 +116,7 @@ export function Sidebar({ mobileOpen, onCloseMobile, organisation }: SidebarProp
           </span>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white leading-none truncate">
-              AmpleCare
+              Caremango
             </p>
             <p className="mt-0.5 text-[10px] uppercase tracking-widest text-slate-500 truncate">
               {organisation.name}

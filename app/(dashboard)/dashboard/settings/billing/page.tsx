@@ -162,7 +162,7 @@ export default async function BillingSettingsPage({
           are handled manually — get in touch and we&apos;ll move you the same day.
         </p>
         <a
-          href="mailto:hello@amplecare.co.uk?subject=Plan%20change"
+          href="mailto:hello@caremango.co.uk?subject=Plan%20change"
           className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-800"
         >
           Talk to us about upgrading

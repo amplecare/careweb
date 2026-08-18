@@ -17,7 +17,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-teal-600 text-sm font-bold text-white">
               A
             </span>
-            <span className="text-base font-semibold tracking-tight">AmpleCare</span>
+            <span className="text-base font-semibold tracking-tight">Caremango</span>
           </Link>
           <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-900">
             ← Home
@@ -28,7 +28,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
       <main className="mx-auto max-w-3xl px-5 py-12">{children}</main>
 
       <footer className="border-t border-slate-200 bg-white px-5 py-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} AmpleCare AI Ltd ·{' '}
+        © {new Date().getFullYear()} Caremango Ltd ·{' '}
         <Link href="/privacy" className="hover:text-slate-900">
           Privacy
         </Link>

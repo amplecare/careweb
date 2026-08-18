@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
  *
  * Replace with real, permissioned quotes before launch, or remove the section.
  * The brand name has been updated only so nothing on the site still reads
- * "AmpleCare AI"; the copy itself has deliberately not been polished.
+ * "Caremango"; the copy itself has deliberately not been polished.
  */
 const testimonials = [
   {

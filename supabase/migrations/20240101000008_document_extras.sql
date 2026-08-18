@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 8
+-- Caremango — Migration 8
 -- Document metadata columns. The Phase 1 `documents` table captured only
 -- `url`, which is fine for "we have a thing in storage somewhere" but not
 -- enough to render a sensible list view (filename, MIME, size).

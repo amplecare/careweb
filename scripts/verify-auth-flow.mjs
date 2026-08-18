@@ -30,7 +30,7 @@ const admin = createClient(url, serviceKey, {
 });
 
 const stamp = Date.now();
-const testEmail = `auth-e2e-${stamp}@amplecare.test`;
+const testEmail = `auth-e2e-${stamp}@caremango.test`;
 const password = `Test-${stamp}-Aa1!`;
 let cleanupUserId = null;
 

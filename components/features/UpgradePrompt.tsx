@@ -119,7 +119,7 @@ export function UpgradePrompt({ feature, className = '' }: UpgradePromptProps) {
           <Link
             href={
               isEnterprise
-                ? 'mailto:hello@amplecare.co.uk?subject=Enterprise%20enquiry'
+                ? 'mailto:hello@caremango.co.uk?subject=Enterprise%20enquiry'
                 : `/dashboard/settings/billing?feature=${feature}`
             }
             className="group inline-flex items-center gap-2 rounded-full bg-fg text-bg px-5 py-2.5 text-sm font-semibold hover:bg-emerald-200 transition-colors shadow-[0_0_40px_-12px_rgba(255,255,255,0.4)]"

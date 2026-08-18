@@ -31,7 +31,7 @@ const bad = (m, e) => {
 const anon = createClient(URL, ANON, { auth: { persistSession: false } });
 // Demo credentials live in .env.local, never in source — this file is public.
 const { data: session, error: signInErr } = await anon.auth.signInWithPassword({
-  email: process.env.DEMO_EMAIL ?? 'demo@amplecare.co.uk',
+  email: process.env.DEMO_EMAIL ?? 'demo@caremango.co.uk',
   password: process.env.DEMO_PASSWORD ?? '',
 });
 if (signInErr) {
@@ -39,7 +39,7 @@ if (signInErr) {
   console.log('(Is DEMO_PASSWORD set in .env.local?)');
   process.exit(1);
 }
-ok('sign in as demo@amplecare.co.uk');
+ok('sign in as demo@caremango.co.uk');
 
 const sb = createClient(URL, ANON, {
   auth: { persistSession: false },

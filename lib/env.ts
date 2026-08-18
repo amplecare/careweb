@@ -97,7 +97,7 @@ if (!publicParsed.success || !serverParsed.success) {
   throw new Error(
     [
       '',
-      '❌ Invalid or missing environment variables for AmpleCare AI:',
+      '❌ Invalid or missing environment variables for Caremango:',
       ...issues,
       '',
       '👉 Copy .env.example to .env.local and fill in real values.',

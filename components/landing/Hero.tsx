@@ -105,7 +105,7 @@ function ProductMockup() {
             <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
           </div>
           <div className="ml-3 flex-1 max-w-sm mx-auto rounded-md bg-bg border border-line px-3 py-1 text-[11px] text-fg-dim font-mono text-center">
-            app.amplecare.ai/dashboard
+            app.caremango.ai/dashboard
           </div>
         </div>
 

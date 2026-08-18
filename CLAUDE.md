@@ -1,4 +1,4 @@
-# AmpleCare AI — Full Product Specification
+# Caremango — Full Product Specification
 Version 1.0 | Confidential
 
 ---
@@ -6,7 +6,7 @@ Version 1.0 | Confidential
 ## PRODUCT OVERVIEW
 
 ### Vision
-AmpleCare AI is the most powerful all-in-one care management platform for UK domiciliary and supported living agencies. It replaces every tool an agency currently uses — scheduling software, paper MAR charts, compliance folders, HR systems, billing tools — with one connected platform powered by AI.
+Caremango is the most powerful all-in-one care management platform for UK domiciliary and supported living agencies. It replaces every tool an agency currently uses — scheduling software, paper MAR charts, compliance folders, HR systems, billing tools — with one connected platform powered by AI.
 
 ### Mission
 To give every care agency in the UK — from startup to enterprise — the technology to deliver outstanding, compliant, person-centred care while running a profitable, efficient business.

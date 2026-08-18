@@ -1,5 +1,5 @@
 -- =============================================================================
--- AmpleCare AI — Migration 7
+-- Caremango — Migration 7
 -- Extends the service_users row with the columns Phase 2's client management
 -- module needs but the initial Phase 1 schema didn't cover:
 --

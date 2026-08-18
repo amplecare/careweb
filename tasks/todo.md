@@ -1,4 +1,4 @@
-# AmpleCare AI — Build Status
+# Caremango — Build Status
 
 Last verified: 12 August 2026 — type-check clean, lint clean, **145 tests
 passing**, production build green, and every internal link in the app resolves
@@ -6,7 +6,7 @@ to a real route (checked programmatically, not by eye).
 
 > ✅ **Running live.** Supabase project `pzcabswfnxydpvsveizs` is up, the schema
 > is applied, and RLS is enforcing correctly. Sign in at `/login` with
-> `demo@amplecare.co.uk` — password in `.env.local` as `DEMO_PASSWORD`. An
+> `demo@caremango.co.uk` — password in `.env.local` as `DEMO_PASSWORD`. An
 > enterprise-tier demo agency
 > with 5 clients, 2 branches, today's visits and open alerts, created by
 > `scripts/seed-demo-agency.mjs` (safe to re-run).

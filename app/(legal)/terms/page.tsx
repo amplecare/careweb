@@ -6,7 +6,7 @@
  */
 
 export const metadata = {
-  title: 'Terms — AmpleCare AI',
+  title: 'Terms — Caremango',
 };
 
 export default function TermsPage() {
@@ -20,7 +20,7 @@ export default function TermsPage() {
       </div>
 
       <p className="leading-relaxed text-slate-600">
-        AmpleCare AI has not launched. Our terms of service, acceptable use
+        Caremango has not launched. Our terms of service, acceptable use
         policy and service-level commitments are being drafted for review
         before the platform opens to customers. This page is a placeholder, not
         a contract, and creates no obligations on either side.
@@ -44,10 +44,10 @@ export default function TermsPage() {
         <p className="leading-relaxed text-slate-600">
           For commercial terms ahead of launch, email{' '}
           <a
-            href="mailto:hello@amplecare.co.uk"
+            href="mailto:hello@caremango.co.uk"
             className="font-semibold text-teal-700 hover:underline"
           >
-            hello@amplecare.co.uk
+            hello@caremango.co.uk
           </a>
           .
         </p>
