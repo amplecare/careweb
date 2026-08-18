@@ -6,23 +6,36 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'AmpleCare AI',
-    template: '%s · AmpleCare AI',
+    default: 'Caremango — guided, optimised care management',
+    template: '%s · Caremango',
   },
   description:
-    'The all-in-one care management platform for UK domiciliary and supported living agencies. Powered by AI. Controlled by you.',
-  applicationName: 'AmpleCare AI',
-  authors: [{ name: 'AmpleCare AI' }],
-  creator: 'AmpleCare AI',
+    'Care management built around the registered manager. Caremango guides you ' +
+    'through CQC readiness, rotas and care records, and takes the admin off your ' +
+    'desk so you can get back to care.',
+  applicationName: 'Caremango',
+  authors: [{ name: 'Caremango' }],
+  creator: 'Caremango',
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
+    process.env.NEXT_PUBLIC_APP_URL ?? 'https://caremango.co.uk',
   ),
   openGraph: {
     type: 'website',
-    siteName: 'AmpleCare AI',
-    title: 'AmpleCare AI — Powered by AI. Controlled by You.',
+    siteName: 'Caremango',
+    url: 'https://caremango.co.uk',
+    locale: 'en_GB',
+    title: 'Caremango — guided, optimised care management for the people who run it',
     description:
-      'The all-in-one care management platform for UK domiciliary and supported living agencies.',
+      'For registered managers of domiciliary and supported living services. ' +
+      'Rotas, CQC evidence, eMAR and staff compliance in one place, with an ' +
+      'assistant that guides you rather than one more thing to manage.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Caremango — guided, optimised care management',
+    description:
+      'Care management built around the registered manager. Rotas, CQC ' +
+      'readiness and care records, guided end to end.',
   },
 };
 
