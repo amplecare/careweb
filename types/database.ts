@@ -652,6 +652,32 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['dbs_checks']['Insert']>;
         Relationships: [];
       };
+      device_tokens: {
+        Row: {
+          id: string;
+          organisation_id: string;
+          user_id: string;
+          token: string;
+          platform: string;
+          device_name: string | null;
+          active: boolean;
+          last_seen_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organisation_id: string;
+          user_id: string;
+          token: string;
+          platform: string;
+          device_name?: string | null;
+          active?: boolean;
+          last_seen_at?: string;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['device_tokens']['Insert']>;
+        Relationships: [];
+      };
       disciplinary_records: {
         Row: {
           id: string;
@@ -1749,6 +1775,8 @@ export interface Database {
           is_active: boolean;
           is_archive: boolean;
           created_at: string;
+          dnd_start: string | null;
+          dnd_end: string | null;
         };
         Insert: {
           id: string;
@@ -1762,6 +1790,8 @@ export interface Database {
           is_active?: boolean;
           is_archive?: boolean;
           created_at?: string;
+          dnd_start?: string | null;
+          dnd_end?: string | null;
         };
         Update: Partial<Database['public']['Tables']['users']['Insert']>;
         Relationships: [];
