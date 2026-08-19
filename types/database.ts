@@ -1069,6 +1069,13 @@ export interface Database {
           is_active: boolean;
           storage_instructions: string | null;
           created_at: string;
+          is_controlled_drug: boolean;
+          cd_schedule: number | null;
+          is_covert: boolean;
+          covert_authorised_on: string | null;
+          covert_authorised_by: string | null;
+          covert_instructions: string | null;
+          is_high_risk: boolean;
         };
         Insert: {
           id?: string;
@@ -1086,6 +1093,13 @@ export interface Database {
           is_active?: boolean;
           storage_instructions?: string | null;
           created_at?: string;
+          is_controlled_drug?: boolean;
+          cd_schedule?: number | null;
+          is_covert?: boolean;
+          covert_authorised_on?: string | null;
+          covert_authorised_by?: string | null;
+          covert_instructions?: string | null;
+          is_high_risk?: boolean;
         };
         Update: Partial<Database['public']['Tables']['medications']['Insert']>;
         Relationships: [];
